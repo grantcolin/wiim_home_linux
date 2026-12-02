@@ -6,7 +6,6 @@
 66269b0c0e32e49469445a408d2d17902f418043baf7531268e7c6dbaf2b175e  docs/screenshots/wiim-home.png
 2c57f2706e6c7969e6acc3258f90ff2039f84dc43f4390f98e3d446986223d90  mini/wiim_tray.py
 5184b1be7c3ff568b74498bd28a7020f05ced6c62bc1a5a7850914774e91230a  packages/wiim-home-linux-0.2.10.4-3.fc44.noarch.rpm
-c0aafa6a6229284cdee679ede3eac3ec9f68e70ddfd7b8fd197c2e1de06e356b  packages/wiim-home-linux_0.2.10.4-1_amd64.deb
 d7fbe6d1ddb8993bfe62a54cd4225b407f75895d30042cee1e9dd7865e0179f9  packaging/build-deb.sh
 998865e36cb6bfdf71460e71f15d1d7cce77ed814a293ada8674a5ce6fdd425b  packaging/build-rpm.sh
 35f9719ca5db149a7b6df4a10aafdbf7c781932a9b9516600633859f40f346ef  packaging/debian/control
@@ -51,3 +50,4 @@ d92b8657ae6a2df2e046a15986dc6ed05d4be1e1aff424e6316a06cbfe6bdccc  source/wiim-ho
 f8b03a4ca5e709f76b47fcf0cda35e4abaf9f55b7cbc5453892c06660d8daf1a  tests/test_playlist_end.py
 34001c25c1ef2c488638b28e460c57fce398e45af6bfe6797c2078fd44e4a6eb  tests/test_reconnect.py
 a84a9c92a9c3c2a4e2dd883f81f43413f688cd0fb78885a67e0b7424da479ab3  tests/test_screen_guard.py
+acc5161271fa5fc21090add6b924af279e3c332eafca8c1c4a0e2e4a9e583c93  packages/wiim-home-linux_0.2.10.4-2_amd64.deb

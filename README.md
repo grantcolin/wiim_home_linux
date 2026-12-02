@@ -30,7 +30,7 @@ Community Linux compatibility tooling for WiiM Home, plus a standalone GTK mini 
 
 | Directory | Contents |
 | --- | --- |
-| `packages/` | Fedora RPM 0.2.10.4-3 and Debian/Ubuntu DEB 0.2.10.4-1 |
+| `packages/` | Fedora RPM 0.2.10.4-3 and Debian/Ubuntu DEB 0.2.10.4-2 |
 | `source/` | Launcher, setup wrapper, desktop entry and embedded converter source extracted from the supplied DEB |
 | `mini/wiim_tray.py` | Latest supplied WiiM Mini source, including embedded artwork assets |
 | `patches/` | TIDAL startup and native tray/Mini bridge patches |
@@ -143,7 +143,7 @@ sudo dnf install ./packages/wiim-home-linux-0.2.10.4-3.fc44.noarch.rpm
 Kubuntu / Ubuntu:
 
 ```bash
-sudo apt install ./packages/wiim-home-linux_0.2.10.4-1_amd64.deb
+sudo apt install ./packages/wiim-home-linux_0.2.10.4-2_amd64.deb
 ```
 
 Install `uv` and `7z` if they are not already available, then convert your official installer **as your normal user**:
