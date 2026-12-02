@@ -1,0 +1,45 @@
+name: Publish corrected Debian package
+
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-deb.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-deb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Build fixed Debian package
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash packaging/build-deb.sh
+          dpkg-deb --info dist/wiim-home-linux_0.2.10.4-2_amd64.deb
+          mkdir -p /tmp/wiim-deb-test-root
+          dpkg-deb -x dist/wiim-home-linux_0.2.10.4-2_amd64.deb /tmp/wiim-deb-test-root
+          test -f /tmp/wiim-deb-test-root/usr/share/wiim-home-linux/wha-linux-0.2.10.4.sh
+          test -f /tmp/wiim-deb-test-root/usr/bin/wiim-home
+      - name: Publish DEB and refresh installation instructions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp dist/wiim-home-linux_0.2.10.4-2_amd64.deb packages/
+          sed -i 's/wiim-home-linux_0.2.10.4-1_amd64.deb/wiim-home-linux_0.2.10.4-2_amd64.deb/g' README.md
+          sed -i 's/Debian\/Ubuntu DEB 0.2.10.4-1/Debian\/Ubuntu DEB 0.2.10.4-2/g' README.md
+          grep -v 'packages/wiim-home-linux_0.2.10.4-1_amd64.deb' SHA256SUMS > SHA256SUMS.tmp
+          mv SHA256SUMS.tmp SHA256SUMS
+          sha256sum packages/wiim-home-linux_0.2.10.4-2_amd64.deb >> SHA256SUMS
+          git add packages/wiim-home-linux_0.2.10.4-2_amd64.deb README.md SHA256SUMS
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Fix Debian packaging directory creation (0.2.10.4-2)'
+            git push
+          fi
